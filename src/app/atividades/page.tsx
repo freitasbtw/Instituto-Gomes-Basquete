@@ -4,7 +4,7 @@ import { Clock } from "lucide-react"
 import { PageHero } from "@/components/site/page-hero"
 import { SectionHeading } from "@/components/site/section-heading"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { activities, scheduleRows, siteImages } from "@/lib/site-data"
+import { activities, siteImages } from "@/lib/site-data"
 
 export const metadata = {
   title: "Atividades | Instituto Gomes Basquete",
@@ -14,8 +14,8 @@ export default function AtividadesPage() {
   return (
     <main className="bg-white text-neutral-950">
       <PageHero
-        title="Atividades atuais"
-        description="As atividades do instituto combinam esporte, foco, condicionamento e convivência comunitária."
+        title="Atividades e horários"
+        description="Confira a programação semanal do Instituto Gomes Basquete, com esporte, lutas, dança, bem-estar e atividades culturais."
       />
 
       <section className="py-16 md:py-24">
@@ -32,19 +32,31 @@ export default function AtividadesPage() {
           </div>
           <SectionHeading
             label="Formação integral"
-            title="A rotina vai além da quadra."
-            description="Basquete, xadrez e fitbox ajudam a desenvolver disciplina, raciocínio, condicionamento e convivência. Cada atividade reforça uma parte da formação dos jovens."
+            title="Uma programação para diferentes idades e interesses."
+            description="As atividades promovem saúde, disciplina, criatividade, convivência e novas experiências para crianças, jovens, adultos e idosos da comunidade."
           />
         </div>
       </section>
 
       <section className="bg-neutral-950 py-16 text-white md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.08em] text-[#ff8a4d] uppercase">
+              Programação semanal
+            </p>
+            <h2 className="mt-3 max-w-4xl text-4xl leading-tight font-semibold tracking-normal md:text-5xl">
+              Encontre a atividade e o melhor horário para participar.
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-neutral-300">
+              Consulte abaixo os dias, horários e turmas informados pelo Instituto.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {activities.map((activity) => (
               <Card
                 key={activity.title}
-                className="rounded-lg border-white/12 bg-white/[0.06] text-white ring-white/10"
+                className="h-full rounded-lg border-white/12 bg-white/[0.06] text-white ring-white/10"
               >
                 <CardHeader>
                   <div className="mb-5 flex size-12 items-center justify-center rounded-lg bg-[#f05a28] text-white">
@@ -55,35 +67,19 @@ export default function AtividadesPage() {
                     {activity.description}
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="flex items-center gap-2 border-t border-white/12 pt-4 text-sm font-semibold text-white">
-                    <Clock className="size-4 text-[#ff8a4d]" />
-                    {activity.schedule}
+                <CardContent className="mt-auto">
+                  <div className="flex items-start gap-3 border-t border-white/12 pt-4 text-sm font-semibold text-white">
+                    <Clock className="mt-0.5 size-4 shrink-0 text-[#ff8a4d]" />
+                    <div className="grid gap-2">
+                      {activity.schedule.map((schedule) => (
+                        <p key={schedule} className="leading-6">
+                          {schedule}
+                        </p>
+                      ))}
+                    </div>
                   </div>
                 </CardContent>
               </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading
-            label="Agenda"
-            title="Horários de atividades complementares"
-            description="As atividades complementares ampliam a rotina esportiva com foco, estratégia, saúde e bem-estar."
-          />
-          <div className="mt-10 divide-y divide-neutral-200 border-y border-neutral-200">
-            {scheduleRows.map((row) => (
-              <div
-                key={row.title}
-                className="grid gap-4 py-6 md:grid-cols-[0.4fr_1fr_auto] md:items-center"
-              >
-                <p className="text-xl font-semibold text-neutral-950">{row.title}</p>
-                <p className="text-neutral-600">{row.description}</p>
-                <p className="font-semibold text-neutral-950">{row.time}</p>
-              </div>
             ))}
           </div>
         </div>

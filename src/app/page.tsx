@@ -9,8 +9,8 @@ import { SocialWidgets } from "@/components/site/social-widgets"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
-  activities,
   address,
+  featuredActivities,
   mapsEmbedUrl,
   mapsSearchUrl,
   pillars,
@@ -151,13 +151,13 @@ export default function Home() {
               Atividades atuais em destaque.
             </h2>
             <p className="max-w-2xl text-lg leading-8 text-neutral-300 md:justify-self-end">
-              Basquete, xadrez e fitbox seguem como frentes principais para
-              esporte, foco, saúde e convivência.
+              Uma programação com esporte, lutas, dança, bem-estar e atividades
+              culturais para diferentes idades e interesses.
             </p>
           </div>
 
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {activities.map((activity) => (
+            {featuredActivities.map((activity) => (
               <Card
                 key={activity.title}
                 className="rounded-lg border-white/12 bg-white/[0.06] text-white ring-white/10"
@@ -174,7 +174,7 @@ export default function Home() {
                 <CardContent>
                   <div className="flex items-center gap-2 border-t border-white/12 pt-4 text-sm font-semibold text-white">
                     <Clock className="size-4 text-[#ff8a4d]" />
-                    {activity.schedule}
+                    {activity.schedule[0]}
                   </div>
                 </CardContent>
               </Card>
@@ -205,11 +205,11 @@ export default function Home() {
               {scheduleRows.map((row) => (
                 <div
                   key={row.title}
-                  className="grid gap-4 py-6 sm:grid-cols-[0.45fr_1fr_auto] sm:items-center"
+                  className="grid gap-4 py-6 md:grid-cols-[0.42fr_0.9fr_0.8fr] md:items-center"
                 >
                   <p className="text-xl font-semibold text-neutral-950">{row.title}</p>
                   <p className="text-neutral-600">{row.description}</p>
-                  <p className="text-base font-semibold text-neutral-950">{row.time}</p>
+                  <p className="text-base font-semibold text-neutral-950 md:text-right">{row.time}</p>
                 </div>
               ))}
             </div>

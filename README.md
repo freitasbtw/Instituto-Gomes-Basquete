@@ -34,5 +34,6 @@ As imagens finais usadas pelo site ficam em `public/images`:
 - `logo-igb.png`
 - `site/clinica-dante-*.jpeg`
 - `site/all-star-*.jpeg`
+- `site/nba-75-*.jpeg`
 
 Os lotes originais de WhatsApp foram preservados em `assets/source/all-star-game-igb` e `assets/source/clinica-dante-de-rose`; a pasta `public/images/site` contém apenas a seleção curada usada pelo layout.
