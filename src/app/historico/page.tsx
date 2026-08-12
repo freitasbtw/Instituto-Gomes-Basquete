@@ -1,15 +1,14 @@
 import Image from "next/image"
-import { Camera, History } from "lucide-react"
+import { History } from "lucide-react"
 
+import { HistoryCarousel } from "@/components/site/history-carousel"
 import { PageHero } from "@/components/site/page-hero"
 import { SectionHeading } from "@/components/site/section-heading"
 import {
-  historicalGallery,
   historyTimeline,
   memoryAreas,
   siteImages,
 } from "@/lib/site-data"
-import { cn } from "@/lib/utils"
 
 export const metadata = {
   title: "Histórico e memórias | Instituto Gomes Basquete",
@@ -55,11 +54,11 @@ export default function HistoricoPage() {
 
       <section className="border-t border-neutral-200 py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="space-y-8">
+          <div className="space-y-14 md:space-y-20">
             {historyTimeline.map((item) => (
               <article
                 key={item.title}
-                className="grid gap-8 border-l-2 border-neutral-200 pl-5 md:grid-cols-[0.72fr_1.28fr] md:gap-10 md:pl-8"
+                className="grid gap-8 border-l-2 border-neutral-200 pl-5 md:grid-cols-[0.68fr_1.32fr] md:gap-10 md:pl-8"
               >
                 <div>
                   <p className="text-sm font-semibold tracking-[0.08em] text-[#d9491e] uppercase">
@@ -73,76 +72,8 @@ export default function HistoricoPage() {
                   </p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {item.images.map((photo, index) => (
-                    <div
-                      key={photo.src}
-                      className={cn(
-                        "relative overflow-hidden rounded-lg bg-neutral-100",
-                        index === 0 ? "aspect-[4/3] sm:col-span-2" : "aspect-[3/4]"
-                      )}
-                    >
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
-                        fill
-                        sizes={
-                          index === 0
-                            ? "(min-width: 1024px) 46vw, 100vw"
-                            : "(min-width: 1024px) 18vw, 50vw"
-                        }
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
+                <HistoryCarousel photos={item.images} title={item.title} />
               </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-neutral-950 py-16 text-white md:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-end">
-            <div>
-              <p className="text-sm font-semibold tracking-[0.08em] text-[#ff8a4d] uppercase">
-                Galeria
-              </p>
-              <h2 className="mt-3 max-w-3xl text-4xl leading-tight font-semibold tracking-normal md:text-5xl">
-                Momentos marcantes da trajetória IGB.
-              </h2>
-            </div>
-            <p className="max-w-2xl text-lg leading-8 text-neutral-300 md:justify-self-end">
-              A galeria reúne momentos de treino, orientação e celebração que
-              ajudam a apresentar a identidade do Instituto Gomes Basquete.
-            </p>
-          </div>
-
-          <div className="mt-12 grid auto-rows-[220px] gap-4 md:grid-cols-4 md:auto-rows-[240px]">
-            {historicalGallery.map((photo, index) => (
-              <figure
-                key={photo.src}
-                className={cn(
-                  "group relative overflow-hidden rounded-lg bg-white/8",
-                  index === 0 || index === 5 ? "md:col-span-2" : "",
-                  index === 1 || index === 3 ? "md:row-span-2" : ""
-                )}
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 pt-16 pb-4">
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                    <Camera className="size-4 text-[#ff8a4d]" />
-                    {photo.caption}
-                  </span>
-                </figcaption>
-              </figure>
             ))}
           </div>
         </div>

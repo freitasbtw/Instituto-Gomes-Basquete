@@ -43,10 +43,11 @@ export function Header() {
             <Link
               key={item.href}
               className={cn(
-                "transition hover:text-neutral-950",
-                pathname === item.href && "text-neutral-950"
+                "relative py-2 transition hover:text-neutral-950 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[#f05a28] after:transition-transform hover:after:scale-x-100",
+                pathname === item.href && "text-neutral-950 after:scale-x-100"
               )}
               href={item.href}
+              aria-current={pathname === item.href ? "page" : undefined}
             >
               {item.label}
             </Link>
@@ -87,11 +88,13 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "rounded-lg px-3 py-3 text-base font-semibold text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950",
-                  pathname === item.href && "bg-neutral-100 text-neutral-950"
+                  "flex items-center gap-3 rounded-lg px-3 py-3 text-base font-semibold text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950",
+                  pathname === item.href && "bg-[#f05a28]/10 text-[#b93c17]"
                 )}
                 onClick={() => setOpen(false)}
+                aria-current={pathname === item.href ? "page" : undefined}
               >
+                <item.icon className="size-5 shrink-0 text-[#d9491e]" />
                 {item.label}
               </Link>
             ))}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { MobileQuickActions } from "@/components/site/mobile-quick-actions";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,8 +38,9 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <Header />
-        <div className="flex-1">{children}</div>
+        <div className="flex-1 pb-20 md:pb-0">{children}</div>
         <Footer />
+        <MobileQuickActions />
       </body>
     </html>
   );

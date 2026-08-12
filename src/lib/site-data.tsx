@@ -6,6 +6,7 @@ import {
   GraduationCap,
   HeartHandshake,
   History,
+  House,
   Images,
   Mail,
   MapPin,
@@ -50,13 +51,13 @@ export const mapsSearchUrl =
   "https://www.google.com/maps/search/?api=1&query=Instituto%20Gomes%20Basquete%2C%20Av.%20C%C3%B4nego%20Jos%C3%A9%20Salomon%2C%20755%20-%20Jardim%20Felicidade%20%28Zona%20Norte%29%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2002918-170"
 
 export const navItems = [
-  { label: "Início", href: "/" },
-  { label: "Quem somos", href: "/quem-somos" },
-  { label: "Atividades", href: "/atividades" },
-  { label: "Histórico", href: "/historico" },
-  { label: "Depoimentos", href: "/depoimentos" },
-  { label: "Parceiros", href: "/parceiros" },
-  { label: "Contato", href: "/contato" },
+  { label: "Início", href: "/", icon: House },
+  { label: "Quem somos", href: "/quem-somos", icon: Users },
+  { label: "Atividades", href: "/atividades", icon: CalendarDays },
+  { label: "Histórico", href: "/historico", icon: History },
+  { label: "Depoimentos", href: "/depoimentos", icon: MessageSquareText },
+  { label: "Parceiros", href: "/parceiros", icon: HeartHandshake },
+  { label: "Contato", href: "/contato", icon: Mail },
 ]
 
 export const socialLinks = [
@@ -273,6 +274,30 @@ export const historyTimeline = [
         src: "/images/site/reportagem-sbt-entrevista.jpeg",
         alt: "Entrevista realizada pelo SBT durante atividade do Instituto Gomes Basquete",
       },
+      {
+        src: "/images/site/reportagem-sbt-gravacao-quadra.jpeg",
+        alt: "Equipe de reportagem acompanhando os atletas do Instituto em quadra",
+      },
+      {
+        src: "/images/site/reportagem-sbt-atleta-arremesso.jpeg",
+        alt: "Atleta do Instituto realizando arremesso durante atividade acompanhada pelo SBT",
+      },
+      {
+        src: "/images/site/reportagem-sbt-atividade-quadra.jpeg",
+        alt: "Jovens do Instituto participando de exercício de basquete durante a reportagem",
+      },
+      {
+        src: "/images/site/reportagem-sbt-orientacao-equipe.jpeg",
+        alt: "Atletas do Instituto reunidos para orientação durante a reportagem do SBT",
+      },
+      {
+        src: "/images/site/reportagem-sbt-atletas-treino.jpeg",
+        alt: "Atletas do Instituto Gomes Basquete posicionados para atividade de treino",
+      },
+      {
+        src: "/images/site/reportagem-sbt-bastidores-grupo.jpeg",
+        alt: "Atletas e equipe reunidos nos bastidores da reportagem do SBT",
+      },
     ],
   },
   {
@@ -288,6 +313,10 @@ export const historyTimeline = [
       {
         src: "/images/site/evento-nba-pacaembu-grupo.jpeg",
         alt: "Jovens do Instituto reunidos em quadra durante evento da NBA no Pacaembu",
+      },
+      {
+        src: "/images/site/evento-nba-pacaembu-atletas.jpeg",
+        alt: "Atletas do Instituto participando de atividade orientada no evento da NBA no Pacaembu",
       },
     ],
   },
@@ -305,6 +334,10 @@ export const historyTimeline = [
         src: "/images/site/clinica-cristal-rocha-quadra.jpeg",
         alt: "Cristal Rocha com bola de basquete ao lado de representante do Instituto durante a clínica",
       },
+      {
+        src: "/images/site/clinica-cristal-rocha-encontro.jpeg",
+        alt: "Cristal Rocha conversando com representante do Instituto durante a clínica de basquete",
+      },
     ],
   },
   {
@@ -320,6 +353,30 @@ export const historyTimeline = [
       {
         src: "/images/site/sportv-paulistano-atletas-igb.jpeg",
         alt: "Dois atletas do Instituto Gomes Basquete na quadra do Clube Paulistano",
+      },
+      {
+        src: "/images/site/sportv-paulistano-gravacao-equipe.jpeg",
+        alt: "Equipe da SporTV gravando uma reportagem com os atletas do Instituto Gomes Basquete",
+      },
+      {
+        src: "/images/site/sportv-paulistano-equipe-quadra.jpeg",
+        alt: "Atletas do Instituto Gomes Basquete reunidos na quadra do Clube Paulistano",
+      },
+      {
+        src: "/images/site/sportv-paulistano-yago-orientacao.jpeg",
+        alt: "Atleta Yago orientando os jovens do Instituto Gomes Basquete em quadra",
+      },
+      {
+        src: "/images/site/sportv-paulistano-yago-conversa.jpeg",
+        alt: "Yago conversando com os atletas do Instituto Gomes Basquete no Clube Paulistano",
+      },
+      {
+        src: "/images/site/sportv-paulistano-bastidores-gravacao.jpeg",
+        alt: "Atletas do Instituto Gomes Basquete durante gravação da SporTV no Clube Paulistano",
+      },
+      {
+        src: "/images/site/sportv-paulistano-reportagem-atletas.jpeg",
+        alt: "Jovens do Instituto Gomes Basquete acompanhando a reportagem com o atleta Yago",
       },
     ],
   },
@@ -357,6 +414,18 @@ export const historyTimeline = [
         src: "/images/site/clinica-dante-drible.jpeg",
         alt: "Atletas do Instituto praticando drible durante clínica de basquete",
       },
+      {
+        src: "/images/site/clinica-dante-acao.jpeg",
+        alt: "Crianças em atividade durante clínica de basquete do Instituto Gomes Basquete",
+      },
+      {
+        src: "/images/site/clinica-dante-grupo-criancas.jpeg",
+        alt: "Professor Dante de Rose com crianças do Instituto Gomes Basquete",
+      },
+      {
+        src: "/images/site/clinica-dante-quadra.jpeg",
+        alt: "Atletas participando de atividade na quadra durante a clínica de basquete",
+      },
     ],
   },
   {
@@ -376,6 +445,18 @@ export const historyTimeline = [
       {
         src: "/images/site/all-star-drible-treino.jpeg",
         alt: "Atletas em exercício de drible durante treino antigo do instituto",
+      },
+      {
+        src: "/images/site/all-star-equipe-laranja.jpeg",
+        alt: "Atletas em uniforme laranja em foto de equipe no ALL Star Game IGB",
+      },
+      {
+        src: "/images/site/all-star-banco-atletas.jpeg",
+        alt: "Atletas sentados na lateral da quadra aguardando o treino",
+      },
+      {
+        src: "/images/site/all-star-arremesso.jpeg",
+        alt: "Atleta participando de dinâmica de arremesso no ALL Star Game IGB",
       },
     ],
   },
