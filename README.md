@@ -1,33 +1,29 @@
+<p align="center"><img src="public/images/logo-igb.png" alt="Instituto Gomes Basquete" width="112"></p>
+
 # Instituto Gomes Basquete
 
-Site institucional em Next.js para o Instituto Gomes Basquete, projeto sem fins lucrativos com basquete gratuito e atividades comunitárias para crianças e adolescentes.
+O Instituto oferece basquete gratuito e atividades comunitárias para crianças e adolescentes. O site reúne a história do projeto, as atividades, os depoimentos e os canais de contato.
 
-## Stack
+## Onde editar
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- lucide-react
-- framer-motion
+| Conteúdo | Páginas |
+| --- | --- |
+| Instituto | [Quem somos](src/app/quem-somos/page.tsx) · [Histórico](src/app/historico/page.tsx) |
+| Comunidade | [Atividades](src/app/atividades/page.tsx) · [Depoimentos](src/app/depoimentos/page.tsx) |
+| Participação | [Parceiros](src/app/parceiros/page.tsx) · [Contato](src/app/contato/page.tsx) |
 
-## Como rodar
+## Desenvolvimento
+
+O site usa Next.js com App Router, TypeScript, Tailwind CSS, shadcn/ui, Lucide e Framer Motion.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+Abra [localhost:3000](http://localhost:3000). Antes de publicar, execute `npm run lint` e `npm run build`.
 
-## Scripts
-
-```bash
-npm run lint
-npm run build
-```
-
-## Assets
+## Imagens
 
 As imagens finais usadas pelo site ficam em `public/images`:
 
